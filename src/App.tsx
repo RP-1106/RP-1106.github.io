@@ -51,6 +51,7 @@ import capstone from './components/images/capstone.png';
 import grids from './components/images/GRIDS-output.png';
 /*import movierec from './components/images/movie-recommendation.png';*/
 import streamora from './components/images/streamora-thumbnail.png';
+import assistant from './components/images/agentic-hw3-thumbnail.png';
 import multiagent from './components/images/agentic-hw2-thumbnail.png';
 import mcpagent from './components/images/agentic-hw1-thumbnail.png';
 import redisLogo from './components/images/redis-logo.png';
@@ -225,7 +226,7 @@ const Portfolio = () => {
     description: 'A LangGraph supervisor routing research, data and summary agents over a Chroma index of 17 official U.S. government sources and 231K rows of USCIS H-1B data, with live web search via Tavily MCP. A cost-aware router sends 76% of LLM calls to Gemini Flash and complex reasoning to GPT-5.4, with traced fallback when a provider fails. Scored 0.95 faithfulness and 0.84–0.89 context precision on RAGAS across 24 reference-checked questions, at $0.003 per simple query. Caught a regulation that corpus-only answers presented as current but a court had blocked, and found that recency prompting had made the error worse.',
     image: multiagent,
     demoVideo: 'https://youtu.be/OBH2qOUX_tk',
-    accessNote: 'Source code and live deployment available to employers on request: rheasuneelpandita@gmail.com',
+    accessNote: 'Source code available to employers on request: rheasuneelpandita@gmail.com',
     techStack: [
       { name: 'Python', logo: pythonLogo },
       { name: 'LangGraph / LangChain', logo: langchainLogo },
@@ -233,7 +234,19 @@ const Portfolio = () => {
       { name: 'Docker', logo: dockerLogo },
       { name: 'Google Cloud', logo: gcpLogo },
     ]
-  },
+    },
+      {
+      title: 'Personal AI Assistant: Hybrid Cloud/Local LLM Agent',
+      description: 'A proactive assistant on Hermes Agent, deployed as a long-running Google Cloud Run instance and used through Telegram: scheduled morning briefings and evening recaps, meeting and email alerts, and calendar, email, web-research and weather tools. A task-aware router sends simple and private requests to Gemma 4 on my laptop GPU (Ollama, reached privately over Tailscale) and reasoning-heavy work to GPT-4.1-mini, 2–3× faster at $0 for simple tasks and about $0.003 per cloud request, under a daily cloud-token cap. Private requests are held rather than rerouted when the local model is offline. Every email send needs approval in Telegram and replies are limited to an allowlist; 3 of 3 prompt-injection attacks were blocked. Ran 48 hours continuously with 0 crashes across 15 planned restarts, restoring memory from Cloud Storage snapshots taken every 10 minutes. Covered by 58 offline tests.',
+      image: assistant,
+      demoVideo: 'https://youtu.be/wBWyljnSYpQ',
+      accessNote: 'Source code available to employers on request: rheasuneelpandita@gmail.com',
+      techStack: [
+        { name: 'Python', logo: pythonLogo },
+        { name: 'Docker', logo: dockerLogo },
+        { name: 'Google Cloud', logo: gcpLogo },
+      ]
+    },
     {
       title: 'Streamora: AI-Powered Streaming Recommendation System',
       description: 'A full-stack AI-powered streaming recommendation platform built with transformer-based sequential models, multi-profile accounts, and real-time Watch Together sessions.',
@@ -289,7 +302,7 @@ const Portfolio = () => {
       description: 'A LangGraph ReAct agent on Cloud Run reaching three MCP servers (filesystem over stdio, Tavily and GitHub over streamable HTTP) with per-server tool allowlists (17 of 41 tools exposed), bounded timeouts and retries, and a guard that classifies every failure mode and hands it back to the model as a readable error. When a server is down, the agent falls back to the remaining tools. Covered by 18 offline tests including a purpose-built fault-injection server that crashes mid-call, disappears after discovery and returns schema-breaking results.',
       image: mcpagent,
       demoVideo: 'https://youtu.be/ro8vBPjgdzM',
-      accessNote: 'Source code and live deployment available to employers on request: rheasuneelpandita@gmail.com',
+      accessNote: 'Source code available to employers on request: rheasuneelpandita@gmail.com',
       techStack: [
         { name: 'Python', logo: pythonLogo },
         { name: 'LangGraph / LangChain', logo: langchainLogo },
