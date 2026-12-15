@@ -51,6 +51,7 @@ import capstone from './components/images/capstone.png';
 import grids from './components/images/GRIDS-output.png';
 /*import movierec from './components/images/movie-recommendation.png';*/
 import streamora from './components/images/streamora-thumbnail.png';
+import storeops from './components/images/agentic-capstone-thumbnail.png';
 import assistant from './components/images/agentic-hw3-thumbnail.png';
 import multiagent from './components/images/agentic-hw2-thumbnail.png';
 import mcpagent from './components/images/agentic-hw1-thumbnail.png';
@@ -221,6 +222,18 @@ const Portfolio = () => {
 };
 
   const projects: Project[] = [
+        {
+      title: 'Multi-Agent AI Store Operations Manager',
+      description: 'A team of five AI agents (general manager, strategy, merchandising, procurement and finance) that ran an online store for a full simulated year on an open-source e-commerce benchmark, growing ¥100,000 to ¥800,416 (8.00×) with no bankruptcy at about $1.84 of cloud cost. Agents communicate over signed A2A messages, a single controlled executor is the only component that can act, and risky moves pause for human approval. I built restart-safe SQLite memory (changed 2/2 decisions after a restart, 20/20 runs isolated, 14 repeat purchases from failed suppliers refused), agentic policy retrieval with citations (83–92% held-out section accuracy vs a 67% baseline, 747 cited lookups), and a local/cloud router that keeps finance on-device (100% exact vs 20% in the cloud, 0 of 51 cloud payloads leaking secrets). I also red-teamed the live system with 5 attack types in 8 setups, exposing a forged-approval gap (3 of 5 accepted) that was fixed to 0 of 5. Built with Aniruth Sundararajan, who built the agent team, self-correcting planning, human approval and execution guardrails.',
+      image: storeops,
+      demoVideo: 'https://youtu.be/9CtukEX96ZI',
+      accessNote: 'Source code available to employers on request: rheasuneelpandita@gmail.com',
+      techStack: [
+        { name: 'Python', logo: pythonLogo },
+        { name: 'LangGraph / LangChain', logo: langchainLogo },
+        { name: 'FastAPI', logo: fastapiLogo },
+      ]
+    },
     {
     title: 'Multi-Agent Immigration Policy Assistant',
     description: 'A LangGraph supervisor routing research, data and summary agents over a Chroma index of 17 official U.S. government sources and 231K rows of USCIS H-1B data, with live web search via Tavily MCP. A cost-aware router sends 76% of LLM calls to Gemini Flash and complex reasoning to GPT-5.4, with traced fallback when a provider fails. Scored 0.95 faithfulness and 0.84–0.89 context precision on RAGAS across 24 reference-checked questions, at $0.003 per simple query. Caught a regulation that corpus-only answers presented as current but a court had blocked, and found that recency prompting had made the error worse.',
