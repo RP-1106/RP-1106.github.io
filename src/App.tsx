@@ -110,8 +110,9 @@ const Portfolio = () => {
     }
   };
 
-  const handleResumeDownload = (variant: 'ai' | 'swe' | 'fde') => {
+  const handleResumeDownload = (variant: 'aillm' | 'ai' | 'swe' | 'fde') => {
   const files = {
+    aillm: { href: '/resume/Rhea_Pandita_AI_Agents.pdf', name: 'Rhea_Pandita_AI_Agents.pdf' },
     ai:  { href: '/resume/Rhea_Pandita_Resume_AI.pdf',  name: 'Rhea_Pandita_Resume_AI.pdf' },
     swe: { href: '/resume/Rhea_Pandita_Resume_SWE.pdf', name: 'Rhea_Pandita_Resume_SWE.pdf' },
     fde: { href: '/resume/Rhea_Pandita_Resume_FDE.pdf', name: 'Rhea_Pandita_Resume_FDE.pdf' },
@@ -457,11 +458,14 @@ const Portfolio = () => {
                 {section}
               </button>
             ))}
+            <button onClick={() => handleResumeDownload('aillm')} className="nav-link">
+              resume (AI-Agents)
+            </button>
             <button onClick={() => handleResumeDownload('ai')} className="nav-link">
               resume (AI/ML)
             </button>
             <button onClick={() => handleResumeDownload('swe')} className="nav-link">
-              resume (FDE)
+              resume (SWE)
             </button>
             <button onClick={() => handleResumeDownload('fde')} className="nav-link">
               resume (FDE)
