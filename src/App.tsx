@@ -110,10 +110,11 @@ const Portfolio = () => {
     }
   };
 
-  const handleResumeDownload = (variant: 'ai' | 'swe') => {
+  const handleResumeDownload = (variant: 'ai' | 'swe' | 'fde') => {
   const files = {
     ai:  { href: '/resume/Rhea_Pandita_Resume_AI.pdf',  name: 'Rhea_Pandita_Resume_AI.pdf' },
-    swe: { href: '/resume/Rhea_Pandita_Resume_SWE_FDE.pdf', name: 'Rhea_Pandita_Resume_SWE_FDE.pdf' },
+    swe: { href: '/resume/Rhea_Pandita_Resume_SWE.pdf', name: 'Rhea_Pandita_Resume_SWE.pdf' },
+    fde: { href: '/resume/Rhea_Pandita_Resume_FDE.pdf', name: 'Rhea_Pandita_Resume_FDE.pdf' },
   };
   const link = document.createElement('a');
   link.href = files[variant].href;
@@ -460,7 +461,10 @@ const Portfolio = () => {
               resume (AI/ML)
             </button>
             <button onClick={() => handleResumeDownload('swe')} className="nav-link">
-              resume (SWE/FDE)
+              resume (FDE)
+            </button>
+            <button onClick={() => handleResumeDownload('fde')} className="nav-link">
+              resume (FDE)
             </button>
           </div>
         </div>
